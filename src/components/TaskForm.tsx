@@ -24,8 +24,13 @@ interface TaskFormProps {
 }
 
 export default function TaskForm({ projectId, task, onSave, onCancel }: TaskFormProps) {
-  const { users } = useAuth();
+  const { users, addUser } = useAuth();
   const projectUsers = users.filter((u) => (u.projectIds ?? []).includes(projectId));
+  const [showNewUser, setShowNewUser] = useState(false);
+  const [newUserName, setNewUserName] = useState('');
+  const [newUserPassword, setNewUserPassword] = useState('');
+  const [savingUser, setSavingUser] = useState(false);
+  const [userMessage, setUserMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [sector, setSector] = useState('');
@@ -51,6 +56,30 @@ export default function TaskForm({ projectId, task, onSave, onCancel }: TaskForm
       setValue(task.value != null ? formatCurrencyInput(String(Math.round(task.value * 100))) : '');
     }
   }, [task]);
+
+  const handleCreateUser = async () => {
+    const name = newUserName.trim();
+    if (!name) {
+      setUserMessage({ type: 'error', text: 'Informe o nome do usuário.' });
+      return;
+    }
+    if (newUserPassword.length < 4) {
+      setUserMessage({ type: 'error', text: 'A senha deve ter pelo menos 4 caracteres.' });
+      return;
+    }
+    setSavingUser(true);
+    const created = await addUser(name, newUserPassword, 'user', [projectId]);
+    setSavingUser(false);
+    if (!created) {
+      setUserMessage({ type: 'error', text: 'Já existe um usuário com este nome.' });
+      return;
+    }
+    setAssignee(name);
+    setNewUserName('');
+    setNewUserPassword('');
+    setShowNewUser(false);
+    setUserMessage({ type: 'success', text: `${name} adicionado como responsável.` });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -130,6 +159,53 @@ export default function TaskForm({ projectId, task, onSave, onCancel }: TaskForm
                   <option key={u.id} value={u.name}>{u.name}</option>
                 ))}
               </select>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowNewUser((v) => !v);
+                  setUserMessage(null);
+                }}
+                className="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-sm font-medium transition"
+              >
+                {showNewUser ? 'Cancelar' : '+ Adicionar usuário'}
+              </button>
+              {showNewUser && (
+                <div className="mt-2 p-3 border border-gray-200 rounded-lg bg-gray-50 space-y-2">
+                  <input
+                    type="text"
+                    value={newUserName}
+                    onChange={(e) => setNewUserName(e.target.value)}
+                    placeholder="Nome do novo usuário"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                  <input
+                    type="password"
+                    value={newUserPassword}
+                    onChange={(e) => setNewUserPassword(e.target.value)}
+                    placeholder="Senha (mínimo 4 caracteres)"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleCreateUser}
+                    disabled={savingUser}
+                    className="w-full px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition disabled:opacity-50"
+                  >
+                    {savingUser ? 'Salvando...' : 'Adicionar usuário'}
+                  </button>
+                </div>
+              )}
+              {userMessage && (
+                <p
+                  className={`mt-2 text-xs px-2.5 py-1.5 rounded-lg border ${
+                    userMessage.type === 'success'
+                      ? 'bg-green-50 border-green-200 text-green-800'
+                      : 'bg-red-50 border-red-200 text-red-800'
+                  }`}
+                >
+                  {userMessage.text}
+                </p>
+              )}
             </div>
           </div>
 

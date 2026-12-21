@@ -1,0 +1,438 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Administrador",
+      "username": "admin",
+      "email": "admin@taskflow.com",
+      "password": "Wigga2026",
+      "role": "admin",
+      "projectIds": []
+    },
+    {
+      "id": "3",
+      "name": "Luís Fernando Mossmann",
+      "username": "luis.mossmann",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "admin",
+      "projectIds": [
+        "e2d68199-5e7a-410c-a26e-9f46defa8e9b",
+        "87e1c575-1ec9-41af-9d75-6f5e6f5543c9",
+        "bb806d90-9c17-47fa-8a06-1f7c0be6c2ba"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Cassio Alfonso Souza",
+      "username": "cassio.souza",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "8e518e8e-533a-429b-b4bf-fcab52088da3"
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Rodrigo De Oliveira Garske",
+      "username": "rodrigo.garske",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "8e518e8e-533a-429b-b4bf-fcab52088da3"
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Andre Luis Bastos",
+      "username": "andre.bastos",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "8e518e8e-533a-429b-b4bf-fcab52088da3"
+      ]
+    },
+    {
+      "id": "12",
+      "name": "GUSTAVO DE MATOS GONÇALVES",
+      "username": "gustavo.goncalves",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "8e518e8e-533a-429b-b4bf-fcab52088da3"
+      ]
+    },
+    {
+      "id": "13",
+      "name": "LUIS GUSTAVO ARGENTA DA SILVA",
+      "username": "luis.silva",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "8e518e8e-533a-429b-b4bf-fcab52088da3"
+      ]
+    },
+    {
+      "id": "14",
+      "name": "ANDRE RENAN KOEHLER",
+      "username": "andre.koehler",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "8e518e8e-533a-429b-b4bf-fcab52088da3"
+      ]
+    },
+    {
+      "id": "15",
+      "name": "WELLINGTON FELIPE CAMARGO",
+      "username": "wellington.camargo",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "8e518e8e-533a-429b-b4bf-fcab52088da3"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Claiton Rambor Aquino",
+      "username": "claiton.aquino",
+      "email": "claitonaquino@hotmail.com",
+      "password": "$2b$10$k4gRc3mUpRRk4N7sBHMgBeYOpxcVRhGBINgeOBxhMGG.fAc.VOWr6",
+      "role": "admin",
+      "projectIds": [
+        "8e518e8e-533a-429b-b4bf-fcab52088da3",
+        "e2d68199-5e7a-410c-a26e-9f46defa8e9b",
+        "87e1c575-1ec9-41af-9d75-6f5e6f5543c9",
+        "bb806d90-9c17-47fa-8a06-1f7c0be6c2ba"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Guilherme Da Rosa Prestes",
+      "username": "guilherme.prestes",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "e2d68199-5e7a-410c-a26e-9f46defa8e9b"
+      ]
+    },
+    {
+      "id": "16",
+      "name": "JOÃO ALEX DE SOUZA JUNIOR",
+      "username": "joao.junior",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "e2d68199-5e7a-410c-a26e-9f46defa8e9b"
+      ]
+    },
+    {
+      "id": "17",
+      "name": "EDGAR FERNANDO DOS SANTOS GONÇALVES",
+      "username": "edgar.goncalves",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "e2d68199-5e7a-410c-a26e-9f46defa8e9b"
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Danimar Rodrigues dos Santos",
+      "username": "danimar.santos",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "87e1c575-1ec9-41af-9d75-6f5e6f5543c9"
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Cidinei Vais Klein",
+      "username": "cidinei.klein",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "87e1c575-1ec9-41af-9d75-6f5e6f5543c9"
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Denis Alex De Almeida",
+      "username": "denis.almeida",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "87e1c575-1ec9-41af-9d75-6f5e6f5543c9"
+      ]
+    },
+    {
+      "id": "18",
+      "name": "BRUNO MURIEL MUNIZ OLIVEIRA",
+      "username": "bruno.oliveira",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "bb806d90-9c17-47fa-8a06-1f7c0be6c2ba"
+      ]
+    },
+    {
+      "id": "19",
+      "name": "ROBERT MARTINS MENDONÇA",
+      "username": "robert.mendonca",
+      "email": "",
+      "password": "Wigga2026",
+      "role": "user",
+      "projectIds": [
+        "bb806d90-9c17-47fa-8a06-1f7c0be6c2ba"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Extrusora",
+      "client": "Produção",
+      "responsible": "Claiton Aquino",
+      "startDate": "2026-01-01",
+      "endDate": "",
+      "infinite": true,
+      "status": "in_progress",
+      "priority": "high",
+      "description": "Projeto de manutenção e otimização da linha de extrusão de PVC.",
+      "id": "8e518e8e-533a-429b-b4bf-fcab52088da3",
+      "createdAt": "2026-12-20T03:05:36.672Z"
+    },
+    {
+      "name": "Laminação",
+      "client": "Produção",
+      "responsible": "Claiton Aquino",
+      "startDate": "2026-02-01",
+      "endDate": "",
+      "infinite": true,
+      "status": "in_progress",
+      "priority": "high",
+      "description": "Melhoria do processo de laminação.",
+      "id": "e2d68199-5e7a-410c-a26e-9f46defa8e9b",
+      "createdAt": "2026-12-20T03:05:36.674Z"
+    },
+    {
+      "name": "Esquadrias",
+      "client": "Produção",
+      "responsible": "Claiton Aquino",
+      "startDate": "2026-01-15",
+      "endDate": "",
+      "infinite": true,
+      "status": "in_progress",
+      "priority": "medium",
+      "description": "Melhoria do processo de Esquadrias.",
+      "id": "87e1c575-1ec9-41af-9d75-6f5e6f5543c9",
+      "createdAt": "2026-12-20T03:05:36.675Z"
+    },
+    {
+      "name": "Almoxarifado",
+      "client": "Produção",
+      "responsible": "Claiton Aquino",
+      "startDate": "2026-03-01",
+      "endDate": "",
+      "infinite": true,
+      "status": "planning",
+      "priority": "medium",
+      "description": "Melhoria do processo de Almoxarifado.",
+      "id": "bb806d90-9c17-47fa-8a06-1f7c0be6c2ba",
+      "createdAt": "2026-12-20T03:05:36.675Z"
+    }
+  ],
+  "tasks": [
+    {
+      "projectId": "8e518e8e-533a-429b-b4bf-fcab52088da3",
+      "title": "Revisão do plano de manutenção preventiva",
+      "description": "Atualizar o cronograma de manutenção preventiva da extrusora principal.",
+      "sector": "Manutenção",
+      "assignee": "João Pereira",
+      "status": "done",
+      "priority": "high",
+      "id": "fd8ac746-b0f5-4550-bd33-62009c479a25",
+      "createdAt": "2026-12-20T03:05:36.688Z"
+    },
+    {
+      "projectId": "8e518e8e-533a-429b-b4bf-fcab52088da3",
+      "title": "Troca de matriz de extrusão",
+      "description": "Substituir matriz desgastada pela nova matriz de perfil 40x40mm.",
+      "sector": "Produção",
+      "assignee": "Marcos Lima",
+      "status": "in_progress",
+      "priority": "urgent",
+      "id": "5ad1fd2d-e8e6-48c1-bf21-3716bb36a6cc",
+      "createdAt": "2026-12-20T03:05:36.698Z"
+    },
+    {
+      "projectId": "8e518e8e-533a-429b-b4bf-fcab52088da3",
+      "title": "Calibração do forno de aquecimento",
+      "description": "Calibrar sensores de temperatura do forno de billet.",
+      "sector": "Manutenção",
+      "assignee": "Pedro Santos",
+      "status": "todo",
+      "priority": "medium",
+      "id": "91c328ca-4b27-4c0d-8f8c-4ce069fb1ecf",
+      "createdAt": "2026-12-20T03:05:36.699Z"
+    },
+    {
+      "projectId": "8e518e8e-533a-429b-b4bf-fcab52088da3",
+      "title": "Relatório de produtividade mensal",
+      "description": "Compilar dados de produção e gerar relatório de eficiência.",
+      "sector": "Qualidade",
+      "assignee": "Ana Rodrigues",
+      "status": "review",
+      "priority": "low",
+      "id": "28ee290f-8dfd-48e2-9d97-5c304edcaea4",
+      "createdAt": "2026-12-20T03:05:36.699Z"
+    },
+    {
+      "projectId": "e2d68199-5e7a-410c-a26e-9f46defa8e9b",
+      "title": "Inspeção dos cilindros de laminação",
+      "description": "Verificar desgaste e rugosidade dos cilindros do laminador.",
+      "sector": "Manutenção",
+      "assignee": "Ricardo Oliveira",
+      "status": "review",
+      "priority": "high",
+      "id": "593b38d7-d486-4d90-bbbf-9abec56887c1",
+      "createdAt": "2026-12-20T03:05:36.702Z"
+    },
+    {
+      "projectId": "e2d68199-5e7a-410c-a26e-9f46defa8e9b",
+      "title": "Ajuste de espessura das chapas",
+      "description": "Calibrar sistema de medição de espessura para tolerância de ±0.05mm.",
+      "sector": "Qualidade",
+      "assignee": "Luciana Ferreira",
+      "status": "todo",
+      "priority": "high",
+      "id": "beca6fe4-a9d5-4959-bdc2-eaecca386ef3",
+      "createdAt": "2026-12-20T03:05:36.704Z"
+    },
+    {
+      "projectId": "e2d68199-5e7a-410c-a26e-9f46defa8e9b",
+      "title": "Teste de nova liga de alumínio",
+      "description": "Realizar testes com liga 6063-T5 no processo de laminação a frio.",
+      "sector": "Engenharia",
+      "assignee": "Paulo Nascimento",
+      "status": "todo",
+      "priority": "medium",
+      "id": "fabe848d-6c50-4148-8898-2ff3aadb3f0f",
+      "createdAt": "2026-12-20T03:05:36.707Z"
+    },
+    {
+      "projectId": "e2d68199-5e7a-410c-a26e-9f46defa8e9b",
+      "title": "Lubrificação do redutor principal",
+      "description": "Trocar óleo do redutor do laminador conforme plano de manutenção.",
+      "sector": "Manutenção",
+      "assignee": "João Pereira",
+      "status": "done",
+      "priority": "medium",
+      "id": "47380fc0-3ae2-478d-8e60-924c40ee57e7",
+      "createdAt": "2026-12-20T03:05:36.710Z"
+    },
+    {
+      "projectId": "87e1c575-1ec9-41af-9d75-6f5e6f5543c9",
+      "title": "Desenvolvimento de novo perfil de janela",
+      "description": "Criar desenho técnico do novo perfil para linha Premium.",
+      "sector": "Engenharia",
+      "assignee": "Fernanda Costa",
+      "status": "in_progress",
+      "priority": "high",
+      "id": "1730c310-fa3e-42d6-b9cf-52b7e9b27fc5",
+      "createdAt": "2026-12-20T03:05:36.720Z"
+    },
+    {
+      "projectId": "87e1c575-1ec9-41af-9d75-6f5e6f5543c9",
+      "title": "Protótipo de porta de correr",
+      "description": "Montar protótipo da nova porta de correr 3 folhas.",
+      "sector": "Produção",
+      "assignee": "Marcos Lima",
+      "status": "in_progress",
+      "priority": "medium",
+      "id": "aa3b9971-83db-44c1-a748-ee3adc7d5ac2",
+      "createdAt": "2026-12-20T03:05:36.722Z"
+    },
+    {
+      "projectId": "87e1c575-1ec9-41af-9d75-6f5e6f5543c9",
+      "title": "Cotação de acessórios com fornecedores",
+      "description": "Solicitar orçamentos de roldanas, fechaduras e borrachas.",
+      "sector": "Compras",
+      "assignee": "Camila Rocha",
+      "status": "todo",
+      "priority": "medium",
+      "id": "9bbf1c58-aa9d-4902-93c5-27418cc7b687",
+      "createdAt": "2026-12-20T03:05:36.727Z"
+    },
+    {
+      "projectId": "87e1c575-1ec9-41af-9d75-6f5e6f5543c9",
+      "title": "Catálogo comercial atualizado",
+      "description": "Atualizar catálogo com novos produtos e especificações técnicas.",
+      "sector": "Marketing",
+      "assignee": "Juliana Martins",
+      "status": "todo",
+      "priority": "low",
+      "id": "02b11f43-4f50-4839-9069-9d4d451e10b9",
+      "createdAt": "2026-12-20T03:05:36.731Z"
+    },
+    {
+      "projectId": "bb806d90-9c17-47fa-8a06-1f7c0be6c2ba",
+      "title": "Inventário geral de matérias-primas",
+      "description": "Realizar contagem física de todo estoque de alumínio e insumos.",
+      "sector": "Logística",
+      "assignee": "André Souza",
+      "status": "todo",
+      "priority": "high",
+      "id": "96ebddeb-288f-41a6-a6d2-425baf3fc089",
+      "createdAt": "2026-12-20T03:05:36.734Z"
+    },
+    {
+      "projectId": "bb806d90-9c17-47fa-8a06-1f7c0be6c2ba",
+      "title": "Implantação de código de barras",
+      "description": "Instalar sistema de identificação por código de barras nas prateleiras.",
+      "sector": "TI",
+      "assignee": "Thiago Barbosa",
+      "status": "todo",
+      "priority": "medium",
+      "id": "8d0da3ab-7419-4c50-910e-3065284fa81a",
+      "createdAt": "2026-12-20T03:05:36.736Z"
+    },
+    {
+      "projectId": "bb806d90-9c17-47fa-8a06-1f7c0be6c2ba",
+      "title": "Reorganização do layout do estoque",
+      "description": "Redesenhar layout para otimizar fluxo de entrada e saída de materiais.",
+      "sector": "Logística",
+      "assignee": "André Souza",
+      "status": "todo",
+      "priority": "medium",
+      "id": "ac0d916f-ec5d-41f2-8255-05ef1ac5f57d",
+      "createdAt": "2026-12-20T03:05:36.744Z"
+    },
+    {
+      "projectId": "bb806d90-9c17-47fa-8a06-1f7c0be6c2ba",
+      "title": "Definição de estoque mínimo por item",
+      "description": "Estabelecer ponto de pedido e estoque de segurança para cada SKU.",
+      "sector": "Logística",
+      "assignee": "Patrícia Gomes",
+      "status": "todo",
+      "priority": "high",
+      "id": "52dc3be0-7886-41d1-95eb-fc4a4b048564",
+      "createdAt": "2026-12-20T03:05:36.747Z"
+    }
+  ],
+  "comments": []
+}

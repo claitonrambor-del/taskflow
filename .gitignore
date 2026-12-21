@@ -127,8 +127,7 @@ mongo-tools-patches/
 # Generated on the Windows single-EXE runner (releases/append-windows-payload.mjs --manifest)
 wekan-real-files.h
 
-# TaskFlow: dados locais do servidor (contêm usuários e senhas)
-server/data.json
+# TaskFlow: backups automáticos do banco local
 server/data.json.bak-*
 
 # Build e ferramentas locais

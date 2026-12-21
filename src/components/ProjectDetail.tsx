@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
 import { Task, Page } from '../types';
@@ -13,59 +13,15 @@ interface ProjectDetailProps {
 
 export default function ProjectDetail({ projectId, onNavigate }: ProjectDetailProps) {
   const { projects, getProjectTasks, addTask, updateTask, deleteTask, updateProject } = useData();
-  const { user, users, updateUser, refreshUsers } = useAuth();
+  const { user } = useAuth();
   const canManage = user?.role === 'admin' || user?.role === 'manager';
   const [showTaskForm, setShowTaskForm] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [activeTab, setActiveTab] = useState<'dashboard' | 'tasks'>('tasks');
   const [viewMode, setViewMode] = useState<'kanban' | 'list'>('kanban');
-  const [memberToAdd, setMemberToAdd] = useState('');
-  const [memberMessage, setMemberMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const project = projects.find((p) => p.id === projectId);
   const tasks = getProjectTasks(projectId);
-
-  // Mantém a lista de usuários atualizada ao abrir o projeto.
-  useEffect(() => {
-    void refreshUsers();
-  }, [refreshUsers]);
-
-  const projectMembers = users.filter((u) => (u.projectIds ?? []).includes(projectId));
-  const availableUsers = users.filter((u) => !(u.projectIds ?? []).includes(projectId));
-
-  const handleAddMember = async (userId: string) => {
-    const target = users.find((u) => u.id === userId);
-    if (!target || !project) return;
-    const ids = target.projectIds ?? [];
-    if (ids.includes(projectId)) return;
-    try {
-      await updateUser({ ...target, projectIds: [...ids, projectId] });
-      setMemberMessage({ type: 'success', text: `${target.name} adicionado ao projeto ${project.name}.` });
-    } catch (err) {
-      setMemberMessage({ type: 'error', text: (err as Error).message || 'Erro ao salvar o vínculo.' });
-    }
-    setMemberToAdd('');
-  };
-
-  const handleRemoveMember = async (userId: string) => {
-    const target = users.find((u) => u.id === userId);
-    if (!target || !project) return;
-    const password = window.prompt(`Digite a senha para remover ${target.name} do projeto:`);
-    if (password === null) return;
-    if (password !== '123') {
-      setMemberMessage({ type: 'error', text: 'Senha incorreta. O usuário não foi removido.' });
-      return;
-    }
-    try {
-      await updateUser({
-        ...target,
-        projectIds: (target.projectIds ?? []).filter((id) => id !== projectId),
-      });
-      setMemberMessage({ type: 'success', text: `${target.name} removido do projeto ${project.name}.` });
-    } catch (err) {
-      setMemberMessage({ type: 'error', text: (err as Error).message || 'Erro ao salvar o vínculo.' });
-    }
-  };
 
   if (!project) {
     return (
@@ -181,89 +137,6 @@ export default function ProjectDetail({ projectId, onNavigate }: ProjectDetailPr
 
         {project.description && (
           <p className="text-sm text-gray-600 mt-3">{project.description}</p>
-        )}
-      </div>
-
-      {/* Equipe do projeto */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-semibold text-gray-800">Usuários do projeto</h2>
-            <p className="text-sm text-gray-500 mt-0.5">
-              Quem está vinculado a este projeto pode ser escolhido como responsável nas tarefas.
-            </p>
-          </div>
-          <span className="text-xs font-medium text-gray-600 bg-gray-100 px-2.5 py-1 rounded-full whitespace-nowrap self-start sm:self-auto">
-            {projectMembers.length} membro(s)
-          </span>
-        </div>
-
-        {projectMembers.length > 0 ? (
-          <div className="flex flex-wrap gap-2 mt-4">
-            {projectMembers.map((u) => (
-              <span
-                key={u.id}
-                className="inline-flex items-center gap-1.5 text-xs pl-1 pr-2 py-1 rounded-full bg-gray-50 border border-gray-200 text-gray-700 font-medium"
-              >
-                <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-semibold flex items-center justify-center shrink-0">
-                  {u.name.charAt(0).toUpperCase()}
-                </span>
-                <span className="max-w-[180px] truncate">{u.name}</span>
-                {canManage && (
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveMember(u.id)}
-                    className="text-gray-400 hover:text-red-600 transition"
-                    title={`Remover ${u.name} do projeto`}
-                  >
-                    ✕
-                  </button>
-                )}
-              </span>
-            ))}
-          </div>
-        ) : (
-          <p className="text-xs text-gray-400 mt-4">Nenhum usuário vinculado a este projeto.</p>
-        )}
-
-        {canManage && availableUsers.length > 0 && (
-          <div className="flex flex-col sm:flex-row gap-2 mt-4 pt-4 border-t border-gray-100">
-            <select
-              value={memberToAdd}
-              onChange={(e) => setMemberToAdd(e.target.value)}
-              className="flex-1 min-w-0 px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-            >
-              <option value="">Selecione um usuário para adicionar</option>
-              {availableUsers.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {u.name}
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              onClick={() => handleAddMember(memberToAdd)}
-              disabled={!memberToAdd}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-medium rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-50 whitespace-nowrap"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-              </svg>
-              Adicionar ao projeto
-            </button>
-          </div>
-        )}
-
-        {memberMessage && (
-          <div
-            className={`mt-3 px-3 py-2 rounded-lg text-sm border ${
-              memberMessage.type === 'success'
-                ? 'bg-green-50 border-green-200 text-green-800'
-                : 'bg-red-50 border-red-200 text-red-800'
-            }`}
-          >
-            {memberMessage.text}
-          </div>
         )}
       </div>
 
