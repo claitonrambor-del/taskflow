@@ -1,0 +1,230 @@
+import React, { useState, useEffect } from 'react';
+import { Task } from '../types';
+import { useAuth } from '../context/AuthContext';
+
+// Mantém o valor em reais formatado enquanto o usuário digita (estilo caixa eletrônico)
+const formatCurrencyInput = (raw: string) => {
+  const digits = raw.replace(/\D/g, '').slice(0, 14);
+  if (!digits) return '';
+  const number = Number(digits) / 100;
+  return number.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+
+const parseCurrencyInput = (formatted: string) => {
+  const digits = formatted.replace(/\D/g, '');
+  if (!digits) return null;
+  return Number(digits) / 100;
+};
+
+interface TaskFormProps {
+  projectId: string;
+  task?: Task | null;
+  onSave: (task: Omit<Task, 'id' | 'createdAt'>) => void;
+  onCancel: () => void;
+}
+
+export default function TaskForm({ projectId, task, onSave, onCancel }: TaskFormProps) {
+  const { users } = useAuth();
+  const projectUsers = users.filter((u) => (u.projectIds ?? []).includes(projectId));
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [sector, setSector] = useState('');
+  const [assignee, setAssignee] = useState('');
+  const [status, setStatus] = useState<Task['status']>('todo');
+  const [priority, setPriority] = useState<Task['priority']>('medium');
+  const [hasEndDate, setHasEndDate] = useState(false);
+  const [endDate, setEndDate] = useState('');
+  const [hasValue, setHasValue] = useState(false);
+  const [value, setValue] = useState('');
+
+  useEffect(() => {
+    if (task) {
+      setTitle(task.title);
+      setDescription(task.description);
+      setSector(task.sector);
+      setAssignee(task.assignee);
+      setStatus(task.status);
+      setPriority(task.priority);
+      setHasEndDate(Boolean(task.endDate));
+      setEndDate(task.endDate ?? '');
+      setHasValue(task.value != null);
+      setValue(task.value != null ? formatCurrencyInput(String(Math.round(task.value * 100))) : '');
+    }
+  }, [task]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsedValue = parseCurrencyInput(value);
+    onSave({
+      projectId,
+      title,
+      description,
+      sector,
+      assignee,
+      status,
+      priority,
+      endDate: hasEndDate ? endDate : '',
+      value: hasValue ? parsedValue : null,
+    });
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+        <div className="p-6 border-b border-gray-200">
+          <h2 className="text-xl font-bold text-gray-800">
+            {task ? 'Editar Tarefa' : 'Nova Tarefa'}
+          </h2>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Título da Tarefa *</label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Ex: Desenvolver módulo de relatórios"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              rows={3}
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Descreva a tarefa de forma objetiva..."
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Setor Responsável *</label>
+              <input
+                type="text"
+                value={sector}
+                onChange={(e) => setSector(e.target.value)}
+                required
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                placeholder="Ex: TI, RH, Marketing"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Responsável pela Execução *</label>
+              <select
+                value={assignee}
+                onChange={(e) => setAssignee(e.target.value)}
+                required
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="">Selecione um usuário</option>
+                {assignee && !projectUsers.some((u) => u.name === assignee) && (
+                  <option value={assignee}>{assignee}</option>
+                )}
+                {projectUsers.map((u) => (
+                  <option key={u.id} value={u.name}>{u.name}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value as Task['status'])}
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="todo">A Fazer</option>
+                <option value="in_progress">Em Andamento</option>
+                <option value="review">Em Revisão</option>
+                <option value="done">Concluída</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Prioridade</label>
+              <select
+                value={priority}
+                onChange={(e) => setPriority(e.target.value as Task['priority'])}
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="low">Baixa</option>
+                <option value="medium">Média</option>
+                <option value="high">Alta</option>
+                <option value="urgent">Urgente</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-1">
+                <input
+                  type="checkbox"
+                  checked={hasEndDate}
+                  onChange={(e) => setHasEndDate(e.target.checked)}
+                  className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                />
+                Data final (opcional)
+              </label>
+              <input
+                type="date"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+                disabled={!hasEndDate}
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:text-gray-400"
+              />
+            </div>
+
+            <div>
+              <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-1">
+                <input
+                  type="checkbox"
+                  checked={hasValue}
+                  onChange={(e) => setHasValue(e.target.checked)}
+                  className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                />
+                Valor em R$ (opcional)
+              </label>
+              <div className="relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-500">R$</span>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={value}
+                  onChange={(e) => setValue(formatCurrencyInput(e.target.value))}
+                  disabled={!hasValue}
+                  placeholder="0,00"
+                  className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:text-gray-400"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 pt-4 border-t border-gray-200">
+            <button
+              type="button"
+              onClick={onCancel}
+              className="px-5 py-2.5 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium transition"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition shadow-sm"
+            >
+              {task ? 'Salvar Alterações' : 'Criar Tarefa'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
